@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Claims</title>
+</head>
+<body>
+  <h1>Claims</h1>
+  <ul id="claims"></ul>
+  <script>
+    fetch("/api/claims")
+      .then(r => r.json())
+      .then(claims => {
+        document.getElementById("claims").innerHTML = claims.map(c => `<li>${c.id}: ${c.status}</li>`).join("")
+      })
+  </script>
+</body>
+</html>
